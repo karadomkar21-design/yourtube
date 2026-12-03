@@ -1,3 +1,4 @@
+import Videocard from "./videocard";
 import VideoCard from "./videocard";
 export default function ChannelVideos({ videos }: any) {
   if (videos.length === 0) {
@@ -12,9 +13,9 @@ export default function ChannelVideos({ videos }: any) {
     <div>
       <h2 className="text-xl font-semibold mb-4">Videos</h2>
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4">
-        {videos.map((video: any) => (
-          <VideoCard key={video._id} video={video} />
-        ))}
+        {(videos || []).map((video: any) => (
+          <Videocard key={video._id} video={video} />
+))}
       </div>
     </div>
   );

@@ -1,3 +1,4 @@
+
 "use client";
 
 import { useRef, useEffect } from "react";
@@ -10,22 +11,35 @@ interface VideoPlayerProps {
   };
 }
 
+const BACKEND_URL =
+  process.env.NEXT_PUBLIC_BACKEND_URL || "http://localhost:5000";
+
 export default function VideoPlayer({ video }: VideoPlayerProps) {
   const videoRef = useRef<HTMLVideoElement>(null);
-  const videos = "/video/vdo.mp4";
+
+  const videoPath = video?.filepath?.replace(/\\/g, "/");
+
+  const videoUrl = videoPath
+    ? `${BACKEND_URL}/${videoPath.replace(/^\/+/, "")}`
+    : "";
+
+  useEffect(() => {
+    if (videoRef.current) {
+      videoRef.current.load();
+    }
+  }, [videoUrl]);
 
   return (
     <div className="aspect-video bg-black rounded-lg overflow-hidden">
       <video
+        key={video._id}
         ref={videoRef}
+        src={videoUrl}
         className="w-full h-full"
         controls
-        poster={`/placeholder.svg?height=480&width=854`}
+        playsInline
+        preload="metadata"
       >
-        <source
-          src={`${process.env.BACKEND_URL}/${video?.filepath}`}
-          type="video/mp4"
-        />
         Your browser does not support the video tag.
       </video>
     </div>
