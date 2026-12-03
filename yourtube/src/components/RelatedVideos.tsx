@@ -17,8 +17,8 @@ export default function RelatedVideos({ videos }: RelatedVideosProps) {
     <div className="space-y-2">
       {videos.map((video) => (
         <Link
-          key={video._id}
-          href={`/watch/${video._id}`}
+          key={video?._id}
+          href={`/watch/${video?._id}`}
           className="flex gap-2 group"
         >
           <div className="relative w-40 aspect-video bg-gray-100 rounded overflow-hidden flex-shrink-0">
