@@ -13,7 +13,9 @@ const firebaseConfig = {
   messagingSenderId: "921641878423",
   appId: "1:921641878423:web:0d65801eebaf2b25f03ad2",
 };
-
+console.log("Firebase project:", app.options.projectId);
+console.log("Firebase auth domain:", app.options.authDomain);
+console.log("Firebase API key:", app.options.apiKey?.slice(0, 8));
 // Initialize Firebase
 const app = initializeApp(firebaseConfig);
 const auth = getAuth(app);
