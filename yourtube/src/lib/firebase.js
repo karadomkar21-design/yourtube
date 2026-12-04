@@ -6,16 +6,14 @@ import { getAuth, GoogleAuthProvider } from "firebase/auth";
 
 // Your web app's Firebase configuration
 const firebaseConfig = {
-  apiKey: "AIzaSyCyxbdclt2ocA5zgE-MDy1ndYIFqVMAr30",
+  apiKey: "AIzaSyDz_uMyi7g7wmq93HZ2cw5ai8qvJpKVzAk",
   authDomain: "yourtube-958a3.firebaseapp.com",
   projectId: "yourtube-958a3",
   storageBucket: "yourtube-958a3.firebasestorage.app",
-  messagingSenderId: "921641878423",
-  appId: "1:921641878423:web:0d65801eebaf2b25f03ad2",
+  messagingSenderId: "989130538226",
+  appId: "1:989130538226:web:4b75b80dbe8d9244c5a46b",
 };
-console.log("Firebase project:", app.options.projectId);
-console.log("Firebase auth domain:", app.options.authDomain);
-console.log("Firebase API key:", app.options.apiKey?.slice(0, 8));
+
 // Initialize Firebase
 const app = initializeApp(firebaseConfig);
 const auth = getAuth(app);
